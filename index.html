@@ -412,6 +412,24 @@
       object-fit: fill;
     }
 
+    /* 静态积雪 / 雪花：透明 PNG 叠层，不带底色 */
+    .static-deco {
+      position: absolute;
+      pointer-events: none;
+      display: block;
+      object-fit: fill;
+      background: transparent;
+    }
+    .snow-top-31 { left: 108px; top: 1038px; width: 723px; height: 112px; z-index: 11; }
+    .snow-top-47 { left: 920px; top: 1862px; width: 360px; height: 64px; z-index: 11; }
+    .snow-top-48 { left: 537px; top: 1970px; width: 368px; height: 66px; z-index: 11; }
+    .snow-top-49 { left: 153px; top: 2070px; width: 362px; height: 64px; z-index: 11; }
+    .snow-top-50 { left: 620px; top: 3973px; width: 203px; height: 35px; z-index: 11; }
+    .flake-big { left: -61px; top: 1617px; width: 135px; height: 105px; z-index: 9; }
+    .flake-right { left: 1289px; top: 738px; width: 300px; height: 300px; z-index: 9; }
+    .flake-mid { left: -102px; top: 3943px; width: 189px; height: 141px; z-index: 9; }
+    .flake-card-43 { left: 1260px; top: 2311px; width: 339px; height: 339px; z-index: 9; }
+
     @keyframes santa-rope-sway {
       0% { transform: rotate(0deg); }
       3.571% { transform: rotate(-8deg); }
@@ -472,6 +490,15 @@
       </div>
 
       <div class="deco-layer" aria-hidden="true">
+        <img class="static-deco snow-top-31" src="assets/snow-top-31.png" alt="" />
+        <img class="static-deco snow-top-47" src="assets/snow-top-47.png" alt="" />
+        <img class="static-deco snow-top-48" src="assets/snow-top-48.png" alt="" />
+        <img class="static-deco snow-top-49" src="assets/snow-top-49.png" alt="" />
+        <img class="static-deco snow-top-50" src="assets/snow-top-50.png" alt="" />
+        <img class="static-deco flake-big" src="assets/flake-big.png" alt="" />
+        <img class="static-deco flake-right" src="assets/flake-right.png" alt="" />
+        <img class="static-deco flake-mid" src="assets/flake-mid.png" alt="" />
+        <img class="static-deco flake-card-43" src="assets/flake-card-43.png" alt="" />
         <img class="snowfall" id="snowfall" src="assets/snowfall-raw.png" alt="" />
         <div class="snowman">
           <img class="body" src="assets/snowman.png" alt="" />
