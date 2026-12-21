@@ -412,7 +412,7 @@
       object-fit: fill;
     }
 
-    /* 静态积雪 / 雪花：透明 PNG 叠层，不带底色 */
+    /* 仅保留切片里没有的独立叠层（积雪/大雪花/页脚雪花已烤进 slice，不再 HTML 重复） */
     .static-deco {
       position: absolute;
       pointer-events: none;
@@ -420,17 +420,8 @@
       object-fit: fill;
       background: transparent;
     }
-    .snow-top-31 { left: 108px; top: 1038px; width: 723px; height: 112px; z-index: 11; }
-    .snow-top-47 { left: 920px; top: 1862px; width: 360px; height: 64px; z-index: 11; }
-    .snow-top-48 { left: 537px; top: 1970px; width: 368px; height: 66px; z-index: 11; }
-    .snow-top-49 { left: 153px; top: 2070px; width: 362px; height: 64px; z-index: 11; }
-    .snow-top-50 { left: 620px; top: 3973px; width: 203px; height: 35px; z-index: 11; }
-    .flake-big { left: -61px; top: 1617px; width: 135px; height: 105px; z-index: 9; }
-    .flake-right { left: 1289px; top: 738px; width: 300px; height: 300px; z-index: 9; }
-    .flake-mid { left: -102px; top: 3943px; width: 189px; height: 141px; z-index: 9; }
-    .flake-card-43 { left: 1260px; top: 2311px; width: 339px; height: 339px; z-index: 9; }
 
-    /* 保有按钮节日质感 + 金铃铛（独立透明叠层，不烤进切片） */
+    /* 保有按钮节日质感 + 金铃铛 */
     .hold-style {
       left: 620px;
       top: 3985px;
@@ -456,24 +447,6 @@
       width: 174px;
       height: 110px;
       z-index: 14;
-    }
-
-    /* 页脚黑底雪花簇 */
-    .footer-flake-l {
-      left: 0;
-      top: 6505px;
-      width: 443px;
-      height: 416px;
-      opacity: 0.22;
-      z-index: 9;
-    }
-    .footer-flake-r {
-      left: 1000px;
-      top: 6859px;
-      width: 440px;
-      height: 366px;
-      opacity: 0.13;
-      z-index: 9;
     }
 
     @keyframes santa-rope-sway {
@@ -536,17 +509,7 @@
       </div>
 
       <div class="deco-layer" aria-hidden="true">
-        <img class="static-deco snow-top-31" src="assets/snow-top-31.png" alt="" />
-        <img class="static-deco snow-top-47" src="assets/snow-top-47.png" alt="" />
-        <img class="static-deco snow-top-48" src="assets/snow-top-48.png" alt="" />
-        <img class="static-deco snow-top-49" src="assets/snow-top-49.png" alt="" />
-        <img class="static-deco snow-top-50" src="assets/snow-top-50.png" alt="" />
-        <img class="static-deco flake-big" src="assets/flake-big.png" alt="" />
-        <img class="static-deco flake-right" src="assets/flake-right.png" alt="" />
-        <img class="static-deco flake-mid" src="assets/flake-mid.png" alt="" />
-        <img class="static-deco flake-card-43" src="assets/flake-card-43.png" alt="" />
-        <img class="static-deco footer-flake-l" src="assets/footer-flake-left.png" alt="" />
-        <img class="static-deco footer-flake-r" src="assets/footer-flake-right.png" alt="" />
+        <!-- 积雪檐 / 四周大雪花 / 页脚雪花：已在 slice 内，勿再叠一层 -->
         <img class="static-deco hold-style" src="assets/hold-btn-style.png" alt="" />
         <img class="static-deco hold-deco" src="assets/hold-deco.png" alt="" />
         <img class="static-deco santa-reindeer" src="assets/santa-reindeer.png" alt="" />
