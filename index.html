@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instacash — Christmas Preview</title>
+  <style>
+    :root {
+      --page-w: 1440px;
+      --nav-h: 88px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #e8e8e8;
+      overflow-x: hidden;
+      font-family: "Hiragino Sans", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    .stage-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      background: #dfe3e8;
+    }
+
+    .stage {
+      position: relative;
+      width: var(--page-w);
+      max-width: 100%;
+      background: #fff;
+      box-shadow: 0 0 0 1px rgba(0,0,0,.06);
+      overflow: hidden;
+    }
+
+    @media (max-width: 1440px) {
+      .stage-wrap { justify-content: flex-start; }
+      .stage {
+        transform-origin: top left;
+        transform: scale(calc(100vw / 1440));
+        margin-bottom: calc((88 + 1912 + 2000 + 2000 + 1225) * 1px * (100vw / 1440 - 1));
+      }
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 1440px;
+      height: var(--nav-h);
+      background: #f7f7f9 url("assets/nav-bar.png") no-repeat center / 1440px 88px;
+    }
+
+    /* 矢量 logo，盖住底图模糊字标（组件内容 158×20，在 36 高槽位内垂直居中） */
+    .nav-logo {
+      position: absolute;
+      left: 80px;
+      top: 34px;
+      width: 158px;
+      height: 20px;
+      pointer-events: none;
+      z-index: 1;
+      object-fit: fill;
+      background: transparent;
+    }
+
+    /* 高清透明圣诞帽叠在 logo 上 */
+    .nav-hat {
+      position: absolute;
+      left: 92px;
+      top: 13px;
+      width: 33.27px;
+      height: 41.98px;
+      pointer-events: none;
+      z-index: 2;
+      object-fit: fill;
+      background: transparent;
+    }
+
+    /* 高清白绿红 CTA，盖住底图模糊按钮 */
+    .nav-cta {
+      position: absolute;
+      left: 1192px;
+      top: 23px;
+      width: 168px;
+      height: 42px;
+      pointer-events: none;
+      z-index: 2;
+      object-fit: fill;
+      background: transparent;
+    }
+
+    .tab-hit {
+      position: absolute;
+      top: 30.5px;
+      height: 27px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      font-family: "Noto Sans", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 27px;
+      color: #3f3f56;
+      white-space: nowrap;
+      overflow: visible;
+    }
+
+    .tab-hit.is-active {
+      font-weight: 700;
+      color: #0c5353;
+    }
+
+    .tab-hit[data-tab="home"] { left: 424px; width: 54px; }
+    .tab-hit[data-tab="funds"] { left: 518px; width: 126px; }
+    .tab-hit[data-tab="company"] { left: 684px; width: 72px; }
+    .tab-hit[data-tab="news"] { left: 796px; width: 72px; }
+    .tab-hit[data-tab="contact"] { left: 908px; width: 108px; }
+
+    .cta-hit {
+      position: absolute;
+      left: 1192px;
+      top: 23px;
+      width: 168px;
+      height: 42px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      z-index: 3;
+    }
+
+    .ornament {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 3;
+      object-fit: contain;
+      transform-origin: center center;
+    }
+
+    /* 仅选中 Tab 显示装饰，未选中完全隐藏（避免底图铃铛露馅） */
+    .tab-hit.is-active .ornament {
+      opacity: 1;
+    }
+
+    /* 切图尺寸按 Figma 新框：28 / 16 / 14 */
+    .orn-home {
+      left: -24px;
+      top: -2.5px;
+      width: 28px;
+      height: 28px;
+      transform-origin: 52% 13%;
+    }
+
+    .orn-funds {
+      left: 116px;
+      top: 3.5px;
+      width: 28px;
+      height: 28px;
+      transform-origin: 50% 50%;
+    }
+
+    .orn-funds-spark {
+      left: -12px;
+      top: -3.5px;
+      width: 16px;
+      height: 16px;
+      transform-origin: 50% 50%;
+    }
+
+    .orn-star-l {
+      left: -13px;
+      top: 12.5px;
+      width: 14px;
+      height: 14px;
+      transform-origin: 50% 50%;
+    }
+
+    .orn-star-r {
+      left: 69px;
+      top: -5.5px;
+      width: 14px;
+      height: 14px;
+      transform-origin: 50% 50%;
+    }
+
+    .orn-news {
+      left: -18px;
+      top: 5.5px;
+      width: 28px;
+      height: 28px;
+      transform-origin: 50% 9%;
+    }
+
+    .orn-contact {
+      left: 102px;
+      top: 0.5px;
+      width: 28px;
+      height: 28px;
+      transform-origin: 50% 50%;
+    }
+
+    /* —— Tab 动画：均只播放一次 —— */
+    @keyframes bell-swing {
+      0% { transform: rotate(0deg); }
+      6% { transform: rotate(-21deg); }
+      15.5% { transform: rotate(25deg); }
+      24.5% { transform: rotate(-18deg); }
+      32.5% { transform: rotate(11deg); }
+      39.5% { transform: rotate(-6deg); }
+      45% { transform: rotate(3deg); }
+      51%, 100% { transform: rotate(0deg); }
+    }
+
+    @keyframes candy-pop {
+      0% { opacity: 0; transform: translateY(8px) rotate(22deg) scale(0.36); }
+      8.5% { opacity: 1; }
+      13.5% { transform: translateY(-2.5px) rotate(-8deg) scale(1.15); }
+      21.5% { transform: translateY(0.8px) rotate(3deg) scale(0.96); }
+      29%, 100% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+    }
+
+    @keyframes sparkle-pulse {
+      0% { opacity: 1; transform: scale(1); }
+      25% { opacity: 0.55; transform: scale(0.9); }
+      49% { opacity: 1; transform: scale(1.15); }
+      76.5% { opacity: 0.74; transform: scale(0.97); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes star-burst-l {
+      0% { opacity: 0; transform: rotate(-25deg) scale(0.08); }
+      5.25% { opacity: 1; }
+      8.5% { transform: rotate(8deg) scale(1.35); }
+      13.5% { transform: rotate(-3deg) scale(0.91); }
+      18% { transform: rotate(0deg) scale(1.045); }
+      22%, 100% { opacity: 1; transform: rotate(0deg) scale(1); }
+    }
+
+    @keyframes star-burst-r {
+      0%, 5.75% { opacity: 0; transform: rotate(25deg) scale(0.08); }
+      11% { opacity: 1; }
+      14.25% { transform: rotate(-8deg) scale(1.29); }
+      19.25% { transform: rotate(3deg) scale(0.91); }
+      23.75% { transform: rotate(0deg) scale(1.045); }
+      28.75%, 100% { opacity: 1; transform: rotate(0deg) scale(1); }
+    }
+
+    @keyframes stocking-sway {
+      0% { transform: rotate(0deg); }
+      8% { transform: rotate(14deg); }
+      19.5% { transform: rotate(-8deg); }
+      32.5%, 100% { transform: rotate(0deg); }
+    }
+
+    @keyframes ginger-bounce {
+      0% { opacity: 0; transform: scale(0.5, 0.42); }
+      7% { opacity: 1; }
+      11% { transform: scale(1.07, 1.15); }
+      18% { transform: scale(1.07, 0.9); }
+      23% { transform: scale(0.99, 1.04); }
+      29%, 100% { opacity: 1; transform: scale(1, 1); }
+    }
+
+    .tab-hit.is-playing[data-tab="home"] .orn-home {
+      animation: bell-swing 2s ease-in-out forwards;
+    }
+    .tab-hit.is-playing[data-tab="funds"] .orn-funds {
+      animation: candy-pop 2s linear forwards;
+    }
+    .tab-hit.is-playing[data-tab="funds"] .orn-funds-spark {
+      animation: sparkle-pulse 2s ease-in-out forwards;
+    }
+    .tab-hit.is-playing[data-tab="company"] .orn-star-l {
+      animation: star-burst-l 2s linear forwards;
+    }
+    .tab-hit.is-playing[data-tab="company"] .orn-star-r {
+      animation: star-burst-r 2s linear forwards;
+    }
+    .tab-hit.is-playing[data-tab="news"] .orn-news {
+      animation: stocking-sway 2s ease-out forwards;
+    }
+    .tab-hit.is-playing[data-tab="contact"] .orn-contact {
+      animation: ginger-bounce 2s linear forwards;
+    }
+
+    .page-stack {
+      display: flex;
+      flex-direction: column;
+      width: 1440px;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .page-stack img {
+      display: block;
+      width: 1440px;
+      height: auto;
+    }
+
+    .deco-layer {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1440px;
+      height: 7225px;
+      pointer-events: none;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .snowfall {
+      position: absolute;
+      left: 0;
+      width: 1440px;
+      height: 1050px;
+      top: -1070px;
+      object-fit: cover;
+      opacity: 0;
+      z-index: 20;
+      mix-blend-mode: screen;
+    }
+
+    .snowfall.is-falling { animation: snow-fall 14s linear forwards; }
+
+    @keyframes snow-fall {
+      0% { top: -1100px; opacity: 1; transform: translateX(0); }
+      17% { transform: translateX(11px); }
+      34% { transform: translateX(-11px); }
+      51% { transform: translateX(10px); }
+      68% { transform: translateX(-8px); }
+      79% { top: 5200px; opacity: 1; transform: translateX(0); }
+      86% { top: 5600px; opacity: 1; }
+      100% { top: 5600px; opacity: 0; }
+    }
+
+    .snowman {
+      position: absolute;
+      left: 1159px;
+      top: 1355px;
+      width: 230px;
+      height: 230px;
+      transform-origin: 57.8% 81.3%;
+      animation: snowman-sway 17.5s linear infinite;
+      z-index: 12;
+    }
+
+    .snowman img.body {
+      width: 230px;
+      height: 230px;
+      display: block;
+    }
+
+    .snowman .eyelid {
+      position: absolute;
+      left: 107px;
+      top: 91px;
+      width: 28px;
+      height: 12px;
+      opacity: 0;
+      animation: snowman-blink 17.5s linear infinite;
+    }
+
+    @keyframes snowman-sway {
+      0% { transform: rotate(0deg); }
+      6% { transform: rotate(-3.5deg); }
+      18.17% { transform: rotate(3.35deg); }
+      30.51% { transform: rotate(-3deg); }
+      43.14% { transform: rotate(3.55deg); }
+      56.17% { transform: rotate(-3.5deg); }
+      69.14% { transform: rotate(2.9deg); }
+      81.6% { transform: rotate(-3.4deg); }
+      93.83% { transform: rotate(3.2deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @keyframes snowman-blink {
+      0%, 9.429%, 10.771%, 27.657%, 29%, 46.914%, 48.257%, 66.971%, 68.314%, 68.857%, 70.2%, 89.314%, 90.657%, 100% { opacity: 0; }
+      9.857%, 10.069%, 28.086%, 28.297%, 47.343%, 47.554%, 67.4%, 67.611%, 69.286%, 69.497%, 89.743%, 89.954% { opacity: 1; }
+    }
+
+    /* 摇晃圣诞老人挂在黑色圆形按钮下方；按钮叠在上层 */
+    .santa-sway {
+      position: absolute;
+      left: 113px;
+      top: 5341px;
+      width: 126px;
+      height: 168px;
+      z-index: 14;
+      transform-origin: 50% 0%;
+      animation: santa-rope-sway 17.5s linear infinite;
+      will-change: transform;
+    }
+
+    .santa-sway img {
+      display: block;
+      width: 126px;
+      height: 168px;
+      object-fit: fill;
+    }
+
+    .faq-circle {
+      position: absolute;
+      left: 160px;
+      top: 5293px;
+      width: 52px;
+      height: 52px;
+      z-index: 16;
+      display: block;
+      object-fit: fill;
+    }
+
+    @keyframes santa-rope-sway {
+      0% { transform: rotate(0deg); }
+      3.571% { transform: rotate(-8deg); }
+      10.714% { transform: rotate(8deg); }
+      17.857% { transform: rotate(-8deg); }
+      25% { transform: rotate(8deg); }
+      32.143% { transform: rotate(-8deg); }
+      39.286% { transform: rotate(8deg); }
+      46.429% { transform: rotate(-8deg); }
+      53.571% { transform: rotate(8deg); }
+      60.714% { transform: rotate(-8deg); }
+      67.857% { transform: rotate(8deg); }
+      75% { transform: rotate(-8deg); }
+      82.143% { transform: rotate(8deg); }
+      89.286% { transform: rotate(-8deg); }
+      96.429% { transform: rotate(8deg); }
+      100% { transform: rotate(0deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-wrap">
+    <div class="stage" id="stage">
+      <header class="nav" id="nav">
+        <img class="nav-logo" src="assets/logo.svg" width="158" height="20" alt="Instacash" />
+        <img class="nav-hat" src="assets/santa-hat.png" alt="" />
+        <img class="nav-cta" src="assets/cta-btn.png" alt="" />
+        <button class="tab-hit is-active is-playing" type="button" data-tab="home">
+          <img class="ornament orn-home" src="assets/ornament-bells.png" alt="" />
+          ホーム
+        </button>
+        <button class="tab-hit" type="button" data-tab="funds">
+          <img class="ornament orn-funds-spark" src="assets/ornament-sparkle.png" alt="" />
+          <img class="ornament orn-funds" src="assets/ornament-candy.png" alt="" />
+          全てのファンド
+        </button>
+        <button class="tab-hit" type="button" data-tab="company">
+          <img class="ornament orn-star-l" src="assets/ornament-star.png" alt="" />
+          <img class="ornament orn-star-r" src="assets/ornament-star.png" alt="" />
+          会社概要
+        </button>
+        <button class="tab-hit" type="button" data-tab="news">
+          <img class="ornament orn-news" src="assets/ornament-stocking.png" alt="" />
+          ニュース
+        </button>
+        <button class="tab-hit" type="button" data-tab="contact">
+          <img class="ornament orn-contact" src="assets/ornament-gingerbread.png" alt="" />
+          お問い合わせ
+        </button>
+        <button class="cta-hit" type="button" aria-label="取引を始める"></button>
+      </header>
+
+      <div class="page-stack" aria-hidden="true">
+        <img src="assets/slice-0-cropped.png" width="1440" height="1912" alt="" />
+        <img src="assets/slice-1.png" width="1440" height="2000" alt="" />
+        <img src="assets/slice-2.png" width="1440" height="2000" alt="" />
+        <img src="assets/slice-3.png" width="1440" height="1225" alt="" />
+      </div>
+
+      <div class="deco-layer" aria-hidden="true">
+        <img class="snowfall" id="snowfall" src="assets/snowfall-raw.png" alt="" />
+        <div class="snowman">
+          <img class="body" src="assets/snowman.png" alt="" />
+          <img class="eyelid" src="assets/snowman-eyelid.png" alt="" />
+        </div>
+        <div class="santa-sway">
+          <img src="assets/santa-sway.png" alt="" />
+        </div>
+        <img class="faq-circle" src="assets/faq-circle-btn.png" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tabBtns = Array.from(document.querySelectorAll(".tab-hit"));
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tabBtns.forEach((t) => {
+            t.classList.remove("is-active", "is-playing");
+            t.querySelectorAll(".ornament").forEach((el) => {
+              el.style.animation = "none";
+            });
+          });
+          btn.classList.add("is-active", "is-playing");
+          void btn.offsetWidth;
+          btn.querySelectorAll(".ornament").forEach((el) => {
+            el.style.animation = "";
+          });
+        });
+      });
+
+      const snow = document.getElementById("snowfall");
+      function playSnow() {
+        snow.classList.remove("is-falling");
+        void snow.offsetWidth;
+        snow.classList.add("is-falling");
+      }
+      if (document.readyState === "complete") playSnow();
+      else window.addEventListener("load", playSnow);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+qa-*.png
+figma-*.png
+html-*.png
+preview-*.png
+page-full-*.png
+*_raw/
+_new/
+_raw/
+assets/_new/
+assets/_raw/
