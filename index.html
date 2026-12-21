@@ -8,6 +8,8 @@
     :root {
       --page-w: 1440px;
       --nav-h: 88px;
+      --page-h: 7225px;
+      --stage-scale: 1;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,18 +30,18 @@
     .stage {
       position: relative;
       width: var(--page-w);
-      max-width: 100%;
+      flex: 0 0 var(--page-w);
       background: #fff;
       box-shadow: 0 0 0 1px rgba(0,0,0,.06);
-      overflow: hidden;
+      overflow: clip;
     }
 
     @media (max-width: 1440px) {
       .stage-wrap { justify-content: flex-start; }
       .stage {
         transform-origin: top left;
-        transform: scale(calc(100vw / 1440));
-        margin-bottom: calc((88 + 1912 + 2000 + 2000 + 1225) * 1px * (100vw / 1440 - 1));
+        transform: scale(var(--stage-scale));
+        margin-bottom: calc(var(--page-h) * (var(--stage-scale) - 1));
       }
     }
 
@@ -49,7 +51,7 @@
       z-index: 50;
       width: 1440px;
       height: var(--nav-h);
-      background: #f7f7f9 url("assets/nav-bar.png") no-repeat center / 1440px 88px;
+      background: #f7f7f9;
     }
 
     /* 矢量 logo，盖住底图模糊字标（组件内容 158×20，在 36 高槽位内垂直居中） */
@@ -78,17 +80,23 @@
       background: transparent;
     }
 
-    /* 高清白绿红 CTA，盖住底图模糊按钮 */
+    /* CTA 只渲染一次，点击区域与原稿切图对齐 */
     .nav-cta {
       position: absolute;
-      left: 1192px;
-      top: 23px;
-      width: 168px;
-      height: 42px;
-      pointer-events: none;
-      z-index: 2;
-      object-fit: fill;
+      left: 1190px;
+      top: 21px;
+      width: 172px;
+      height: 46px;
+      padding: 0;
+      border: 0;
       background: transparent;
+      cursor: pointer;
+    }
+
+    .nav-cta img {
+      display: block;
+      width: 100%;
+      height: auto;
     }
 
     .tab-hit {
@@ -118,18 +126,6 @@
     .tab-hit[data-tab="company"] { left: 684px; width: 72px; }
     .tab-hit[data-tab="news"] { left: 796px; width: 72px; }
     .tab-hit[data-tab="contact"] { left: 908px; width: 108px; }
-
-    .cta-hit {
-      position: absolute;
-      left: 1192px;
-      top: 23px;
-      width: 168px;
-      height: 42px;
-      border: 0;
-      background: transparent;
-      cursor: pointer;
-      z-index: 3;
-    }
 
     .ornament {
       position: absolute;
@@ -305,7 +301,7 @@
       left: 0;
       top: 0;
       width: 1440px;
-      height: 7225px;
+      height: var(--page-h);
       pointer-events: none;
       z-index: 10;
       overflow: hidden;
@@ -381,7 +377,7 @@
       9.857%, 10.069%, 28.086%, 28.297%, 47.343%, 47.554%, 67.4%, 67.611%, 69.286%, 69.497%, 89.743%, 89.954% { opacity: 1; }
     }
 
-    /* 摇晃圣诞老人挂在黑色圆形按钮下方；按钮叠在上层 */
+    /* 绳顶在 x=185：摇摆时保持在黑色按钮下方的挂点 */
     .santa-sway {
       position: absolute;
       left: 113px;
@@ -389,16 +385,15 @@
       width: 126px;
       height: 168px;
       z-index: 14;
-      transform-origin: 50% 0%;
+      transform-origin: 57.14% 0%;
       animation: santa-rope-sway 17.5s linear infinite;
       will-change: transform;
     }
 
     .santa-sway img {
       display: block;
-      width: 126px;
-      height: 168px;
-      object-fit: fill;
+      width: 100%;
+      height: auto;
     }
 
     .faq-circle {
@@ -410,43 +405,6 @@
       z-index: 16;
       display: block;
       object-fit: fill;
-    }
-
-    /* 仅保留切片里没有的独立叠层（积雪/大雪花/页脚雪花已烤进 slice，不再 HTML 重复） */
-    .static-deco {
-      position: absolute;
-      pointer-events: none;
-      display: block;
-      object-fit: fill;
-      background: transparent;
-    }
-
-    /* 保有按钮节日质感 + 金铃铛 */
-    .hold-style {
-      left: 620px;
-      top: 3985px;
-      width: 200px;
-      height: 56px;
-      opacity: 0.2;
-      border-radius: 999px;
-      object-fit: cover;
-      z-index: 13;
-    }
-    .hold-deco {
-      left: 772px;
-      top: 3970px;
-      width: 53px;
-      height: 55px;
-      z-index: 14;
-    }
-
-    /* 底部绿 CTA 上的驯鹿 + 圣诞老人探头 */
-    .santa-reindeer {
-      left: 1174px;
-      top: 6477px;
-      width: 174px;
-      height: 110px;
-      z-index: 14;
     }
 
     @keyframes santa-rope-sway {
@@ -475,7 +433,9 @@
       <header class="nav" id="nav">
         <img class="nav-logo" src="assets/logo.svg" width="158" height="20" alt="Instacash" />
         <img class="nav-hat" src="assets/santa-hat.png" alt="" />
-        <img class="nav-cta" src="assets/cta-btn.png" alt="" />
+        <button class="nav-cta" type="button" aria-label="取引を始める">
+          <img src="assets/nav-cta-native.png" width="172" height="46" alt="" />
+        </button>
         <button class="tab-hit is-active is-playing" type="button" data-tab="home">
           <img class="ornament orn-home" src="assets/ornament-bells.png" alt="" />
           ホーム
@@ -498,28 +458,24 @@
           <img class="ornament orn-contact" src="assets/ornament-gingerbread.png" alt="" />
           お問い合わせ
         </button>
-        <button class="cta-hit" type="button" aria-label="取引を始める"></button>
       </header>
 
       <div class="page-stack" aria-hidden="true">
-        <img src="assets/slice-0-cropped.png" width="1440" height="1912" alt="" />
-        <img src="assets/slice-1.png" width="1440" height="2000" alt="" />
-        <img src="assets/slice-2.png" width="1440" height="2000" alt="" />
-        <img src="assets/slice-3.png" width="1440" height="1225" alt="" />
+        <!-- 静态雪、保有按钮和页尾角色均来自同一套 Figma 2× 合成切片。 -->
+        <img src="assets/page-static-0.png" width="1440" height="1912" alt="" />
+        <img src="assets/page-static-1.png" width="1440" height="2000" alt="" />
+        <img src="assets/page-static-2.png" width="1440" height="2000" alt="" />
+        <img src="assets/page-static-3.png" width="1440" height="1225" alt="" />
       </div>
 
       <div class="deco-layer" aria-hidden="true">
-        <!-- 积雪檐 / 四周大雪花 / 页脚雪花：已在 slice 内，勿再叠一层 -->
-        <img class="static-deco hold-style" src="assets/hold-btn-style.png" alt="" />
-        <img class="static-deco hold-deco" src="assets/hold-deco.png" alt="" />
-        <img class="static-deco santa-reindeer" src="assets/santa-reindeer.png" alt="" />
         <img class="snowfall" id="snowfall" src="assets/snowfall-raw.png" alt="" />
         <div class="snowman">
           <img class="body" src="assets/snowman.png" alt="" />
           <img class="eyelid" src="assets/snowman-eyelid.png" alt="" />
         </div>
         <div class="santa-sway">
-          <img src="assets/santa-sway.png" alt="" />
+          <img src="assets/santa-sway-native.png" width="126" height="168" alt="" />
         </div>
         <img class="faq-circle" src="assets/faq-circle-btn.png" alt="" />
       </div>
@@ -528,6 +484,13 @@
 
   <script>
     (function () {
+      const wrapper = document.querySelector(".stage-wrap");
+      function fitStage() {
+        wrapper.style.setProperty("--stage-scale", Math.min(1, wrapper.clientWidth / 1440));
+      }
+      fitStage();
+      window.addEventListener("resize", fitStage);
+
       const tabBtns = Array.from(document.querySelectorAll(".tab-hit"));
 
       tabBtns.forEach((btn) => {

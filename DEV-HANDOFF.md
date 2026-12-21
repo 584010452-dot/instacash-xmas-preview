@@ -16,10 +16,10 @@
 | 导航 Tab「会社概要」 | 左右星 | `ornament-star.png` ×2 | 仅选中显示；爆开 **1 次** |
 | 导航 Tab「ニュース」 | 圣诞袜 | `ornament-stocking.png` | 仅选中显示；摇摆 **1 次** |
 | 导航 Tab「お問い合わせ」 | 姜饼人 | `ornament-gingerbread.png` | 仅选中显示；弹跳 **1 次** |
-| 导航 CTA | 节日描边按钮 | `cta-btn.png` | 静态高清叠层（绿底 + 红绿虚线边） |
+| 导航 CTA | 节日描边按钮 | `nav-cta-native.png` | 2× 透明 PNG，含正常按钮填色与红绿虚线边 |
 | 页面中部 | 雪人 | `snowman.png` + `snowman-eyelid.png` | 持续轻微摇摆 + 眨眼 |
 | 页面中部/全页 | 落雪条（全页飘落） | `snowfall-raw.png` | 页面加载后下落 **1 次**（约 14s） |
-| FAQ 黑圆按钮下方 | 摇摆圣诞老人 | `santa-sway.png` | 持续绳摆；层级在黑按钮**下方** |
+| FAQ 黑圆按钮下方 | 摇摆圣诞老人 | `santa-sway-native.png` | 4× 透明 PNG，持续绳摆；层级在黑按钮**下方** |
 | FAQ | 黑色圆形按钮 | `faq-circle-btn.png` | 静态，盖在圣诞老人上方 |
 | 卡片顶部 | 积雪檐 ×5 | `snow-top-31/47/48/49/50.png` | **静态**（见第二节） |
 | 页面背景 | 大雪花 ×4 | `flake-big/right/card-43/mid.png` | **静态** |
@@ -29,7 +29,7 @@
 
 说明：
 
-- 上表「静态」项在预览里目前**烤进页面大图切片**（`slice-0`～`slice-3`）；若线上要组件化，请按第二节坐标用独立透明 PNG 叠层，**不要做动画**。
+- 静态积雪、保有按钮、页尾雪花和驯鹿使用原始 Figma 2× 合成画面（`page-static-0.png`～`page-static-3.png`），预览不再重复添加独立叠层。下方拆出的素材与坐标仅供单独集成参考；不能叠到现有切片上。
 - 卡片上的是 **积雪檐（snow-top）**，不是雪花条；勿用 `flake-strip*.png`。
 - Banner 里被隐藏的圣诞树图层（设计稿中关闭的）**不要打开/导出**。
 - **导航 Tab 装饰必须透明底**，不要带白底方块。
@@ -53,7 +53,7 @@
 
 | 节点 | left | top | width | height |
 |------|------|-----|-------|--------|
-| CTA 图 / 热区 | 1192 | 23 | 168 | 42 |
+| CTA 图 / 热区（含描边） | 1190 | 21 | 172 | 46 |
 
 ### 3. Tab 文案位置（热区）
 
@@ -85,7 +85,7 @@
 |------|------|-----|-------|--------|------|
 | 雪人 | 1159 | 1355 | 230 | 230 | origin: 57.8% 81.3% |
 | 雪人眼皮 | 相对雪人 107, 91 | — | 28 × 12 | 眨眼图层 |
-| 圣诞老人 | 113 | 5341 | 126 | 168 | origin: 50% 0%（顶部当支点） |
+| 圣诞老人 | 113 | 5341 | 126 | 168 | origin: 57.14% 0%（绳顶挂点） |
 | FAQ 黑圆按钮 | 160 | 5293 | 52 | 52 | z-index **高于** 圣诞老人 |
 | 落雪条 | 0 | 动画驱动 | 1440 | 1050 | `mix-blend-mode: screen` |
 
@@ -169,7 +169,9 @@
 <header class="nav">
   <img class="nav-logo" src="logo.svg" width="158" height="20" alt="Instacash" />
   <img class="nav-hat" src="santa-hat.png" alt="" />
-  <img class="nav-cta" src="cta-btn.png" alt="" />
+  <button class="nav-cta" type="button" aria-label="取引を始める">
+    <img src="nav-cta-native.png" width="172" height="46" alt="" />
+  </button>
 
   <button class="tab-hit is-active is-playing" data-tab="home">
     <img class="ornament orn-home" src="ornament-bells.png" alt="" />
@@ -203,7 +205,7 @@
     <img class="eyelid" src="snowman-eyelid.png" alt="" />
   </div>
   <div class="santa-sway">
-    <img src="santa-sway.png" alt="" />
+    <img src="santa-sway-native.png" width="126" height="168" alt="" />
   </div>
   <img class="faq-circle" src="faq-circle-btn.png" alt="" />
 </div>
@@ -268,7 +270,7 @@ window.addEventListener("load", playSnow);
 <img class="santa-reindeer" style="left:1174px;top:6477px;width:174px;height:110px" src="santa-reindeer.png" alt="" />
 ```
 
-预览 `index.html` 当前把这些烤在 `slice-*.png` 里，未再挂独立 DOM；上线按实现方式二选一即可。
+预览 `index.html` 当前把这些合成在 `page-static-*.png` 里，未再挂独立 DOM；上线按实现方式二选一即可。
 
 ---
 
